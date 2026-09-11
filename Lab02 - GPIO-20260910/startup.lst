@@ -1,0 +1,58 @@
+
+startup.bin: formato do arquivo binary
+
+
+Desmontagem da seção .data:
+
+00000000 <.data>:
+   0:	e10f0000 	mrs	r0, CPSR
+   4:	e3c0001f 	bic	r0, r0, #31
+   8:	e3800013 	orr	r0, r0, #19
+   c:	e38000c0 	orr	r0, r0, #192	@ 0xc0
+  10:	e129f000 	msr	CPSR_fc, r0
+  14:	eb00000e 	bl	0x54
+  18:	eb000015 	bl	0x74
+  1c:	e59f0088 	ldr	r0, [pc, #136]	@ 0xac
+  20:	e3a01602 	mov	r1, #2097152	@ 0x200000
+  24:	e5801000 	str	r1, [r0]
+  28:	eb000004 	bl	0x40
+  2c:	e59f007c 	ldr	r0, [pc, #124]	@ 0xb0
+  30:	e3a01602 	mov	r1, #2097152	@ 0x200000
+  34:	e5801000 	str	r1, [r0]
+  38:	eb000000 	bl	0x40
+  3c:	eafffff6 	b	0x1c
+  40:	e3e0120f 	mvn	r1, #-268435456	@ 0xf0000000
+  44:	e2411001 	sub	r1, r1, #1
+  48:	e3510000 	cmp	r1, #0
+  4c:	1afffffc 	bne	0x44
+  50:	e12fff1e 	bx	lr
+  54:	e59f0058 	ldr	r0, [pc, #88]	@ 0xb4
+  58:	e59f1058 	ldr	r1, [pc, #88]	@ 0xb8
+  5c:	e5801000 	str	r1, [r0]
+  60:	e59f0054 	ldr	r0, [pc, #84]	@ 0xbc
+  64:	e5901000 	ldr	r1, [r0]
+  68:	e3c11602 	bic	r1, r1, #2097152	@ 0x200000
+  6c:	e5801000 	str	r1, [r0]
+  70:	e12fff1e 	bx	lr
+  74:	e92d4003 	push	{r0, r1, lr}
+  78:	e59f0040 	ldr	r0, [pc, #64]	@ 0xc0
+  7c:	e59f1040 	ldr	r1, [pc, #64]	@ 0xc4
+  80:	e5801048 	str	r1, [r0, #72]	@ 0x48
+  84:	eb000003 	bl	0x98
+  88:	e59f1038 	ldr	r1, [pc, #56]	@ 0xc8
+  8c:	e5801048 	str	r1, [r0, #72]	@ 0x48
+  90:	eb000000 	bl	0x98
+  94:	e8bd8003 	pop	{r0, r1, pc}
+  98:	e5901034 	ldr	r1, [r0, #52]	@ 0x34
+  9c:	e2011010 	and	r1, r1, #16
+  a0:	e3510000 	cmp	r1, #0
+  a4:	1afffffb 	bne	0x98
+  a8:	e12fff1e 	bx	lr
+  ac:	4804c190 	stmdami	r4, {r4, r7, r8, lr, pc}
+  b0:	4804c194 	stmdami	r4, {r2, r4, r7, r8, lr, pc}
+  b4:	44e000ac 	strbtmi	r0, [r0], #172	@ 0xac
+  b8:	00040002 	andeq	r0, r4, r2
+  bc:	4804c134 	stmdami	r4, {r2, r4, r5, r8, lr, pc}
+  c0:	44e35000 	strbtmi	r5, [r3], #0
+  c4:	0000aaaa 	andeq	sl, r0, sl, lsr #21
+  c8:	00005555 	andeq	r5, r0, r5, asr r5
