@@ -1,0 +1,55 @@
+# ==========================================
+# Assembler & Linker Outputs
+# ==========================================
+# Object files (compiled machine code before linking)
+*.obj
+*.o
+
+# Executables
+*.exe
+*.out
+*.com
+*.bin
+*.elf
+
+# Debugging and symbol files
+*.pdb
+*.ilk
+*.idb
+*.map
+*.lst
+*.dbg
+*.sym
+
+# ==========================================
+# Tool & IDE Specific Files
+# ==========================================
+# Visual Studio (if using MASM in VS)
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# CLion / JetBrains
+.idea/
+cmake-build-debug/
+cmake-build-release/
+
+# ==========================================
+# Operating System Files
+# ==========================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
