@@ -9,4 +9,3 @@ all: startup.s
 
 clean:
 	rm *.o *.bin *.lst
-
